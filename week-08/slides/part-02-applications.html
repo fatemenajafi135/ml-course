@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>کاربردهای یادگیری بدون نظارت | هفته هشتم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <style>
+    .app-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      direction: ltr;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .app-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .app-points li {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--dark);
+      padding-inline-start: 22px;
+      position: relative;
+    }
+    .app-points li::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: .6em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── agenda on the opening slide ──────────────────────────── */
+    .agenda { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .agenda-chip {
+      font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+      background: var(--white); color: var(--dark); border: 2px solid #E2E8F0;
+    }
+    .agenda-chip--main { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+    /* ── example cards ────────────────────────────────────────── */
+    .ex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .ex-card {
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 14px 12px; text-align: center;
+    }
+    .ex-card__title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .ex-card__desc { font-size: 12.5px; color: var(--mid); line-height: 1.6; }
+
+    /* ── anomaly vs novelty ───────────────────────────────────── */
+    .vs-compare { display: flex; gap: 26px; }
+    .vs-card {
+      flex: 1; background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .vs-card__title { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 4px; text-align: center; }
+    .vs-card__sub { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 12px; text-align: center; }
+    .vs-card__body { font-size: 14px; color: var(--mid); line-height: 1.8; }
+
+    /* ── 3-step idea ──────────────────────────────────────────── */
+    .idea-steps { display: flex; gap: 14px; align-items: stretch; justify-content: center; }
+    .idea-step {
+      background: var(--white); border-radius: var(--radius); padding: 16px 18px;
+      width: 250px; text-align: center; border: 2px solid #E2E8F0;
+    }
+    .idea-step__num {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--white);
+      font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;
+    }
+    .idea-step__text { font-size: 15.5px; color: var(--dark); line-height: 1.7; font-weight: 500; }
+    .idea-arrow { align-self: center; font-size: 22px; color: var(--mid); }
+
+    /* ── four tools ───────────────────────────────────────────── */
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tool-card {
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    .tool-card__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .tool-card__name { font-size: 17px; font-weight: 700; color: var(--dark); direction: ltr; }
+    .tool-card__week { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .tool-card__desc { font-size: 13.5px; color: var(--mid); line-height: 1.6; margin-bottom: 8px; }
+    .tool-card code {
+      display: block; direction: ltr; text-align: left;
+      font-family: var(--font-mono); font-size: 12.5px;
+      background: var(--code-bg); color: var(--code-fg);
+      padding: 7px 12px; border-radius: 6px;
+    }
+
+    pre.code-block--sm { font-size: 14.5px; padding: 14px 20px; }
+
+    /* ── from the field ───────────────────────────────────────── */
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .field-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    .field-card__title { font-size: 16px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+    .field-card__desc { font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.75; }
+
+    /* ── more applications ────────────────────────────────────── */
+    .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .more-card {
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .more-card__title { font-size: 16.5px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .more-card__tech { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 8px; direction: ltr; text-align: right; }
+    .more-card__desc { font-size: 13.5px; color: var(--mid); line-height: 1.7; }
+
+    /* ── summary table (same look as week 7) ──────────────────── */
+    .landscape-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .landscape-table th {
+      background: var(--dark); color: var(--white);
+      padding: 9px 12px; font-weight: 600; text-align: center;
+    }
+    .landscape-table td {
+      padding: 9px 12px; border-bottom: 1px solid #E2E8F0;
+      color: var(--dark); text-align: center;
+    }
+    .landscape-table tr:nth-child(even) td { background: var(--light); }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ── 01 COVER ─────────────────────────────────────────────── -->
+  <div class="slide slide--cover active">
+    <div class="slide__eyebrow">هفته هشتم · بخش ۲</div>
+    <h1 class="slide__title">کاربردهای یادگیری بدون نظارت</h1>
+    <h2 class="slide__subtitle" dir="ltr">Applications: anomaly detection, and where else clustering &amp; PCA show up</h2>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <!-- ── 02 سوال بخش ──────────────────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:26px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">سوال این بخش</div>
+      <div class="big-statement" style="font-size:25px; max-width:860px;">
+        خوشه پیدا کردیم، ابعاد را کم کردیم؛ خب، در دنیای واقعی با این‌ها چه می‌کنند؟
+      </div>
+      <div class="big-statement" style="font-size:18px; max-width:800px; color:var(--mid); font-weight:400;">
+        <span class="ltr">Unsupervised Learning</span> فقط برای «نگاه کردن به داده» نیست؛ پشت چند کار واقعی و پرکاربرد نشسته است.
+      </div>
+      <div class="agenda">
+        <span class="agenda-chip agenda-chip--main" dir="ltr">Anomaly Detection</span>
+        <span class="agenda-chip" dir="ltr">Image Segmentation</span>
+        <span class="agenda-chip" dir="ltr">Semi-Supervised Learning</span>
+        <span class="agenda-chip" dir="ltr">Feature Engineering</span>
+        <span class="agenda-chip">و چند کاربرد دیگر</span>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 03 Anomaly Detection چیست ─────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">کاربرد اصلی این بخش</div>
+    <span class="app-tag">Anomaly Detection</span>
+    <h1 class="slide__title mb-16" style="font-size:28px;">پیدا کردن نمونه‌های غیرعادی</h1>
+    <p class="slide__body mb-20" style="font-size:16.5px;">
+      هدف: پیدا کردن نمونه‌هایی که با الگوی «عادی» داده جور درنمی‌آیند؛ به این نمونه‌ها <span class="ltr">Anomaly</span> یا <span class="ltr">Outlier</span> می‌گویند.
+    </p>
+    <div class="ex-grid mb-24">
+      <div class="ex-card">
+        <div class="ex-card__title">تقلب مالی</div>
+        <div class="ex-card__desc">تراکنشی که با رفتار همیشگی صاحب کارت جور نیست.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-card__title">کنترل کیفیت</div>
+        <div class="ex-card__desc">محصول معیوب در خط تولید.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-card__title">خرابی تجهیزات</div>
+        <div class="ex-card__desc">سنسوری که ناگهان عددهای عجیب گزارش می‌دهد.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-card__title">امنیت شبکه</div>
+        <div class="ex-card__desc">ترافیکی که شبیه هیچ رفتار عادی کاربران نیست.</div>
+      </div>
+    </div>
+    <div class="callout--blue callout" style="font-size:15px; line-height:1.8;">
+      <strong>چرا بدون برچسب؟</strong> نمونه‌های غیرعادی خیلی کم‌اند، برچسب‌زدن‌شان گران است، و نوع‌های تازه‌ای از آن‌ها پیدا می‌شود که هیچ‌کس قبلاً ندیده؛ پس معمولاً نمی‌شود یک <span class="ltr">Classifier</span> معمولی برایشان آموزش داد.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 04 Anomaly در برابر Novelty ───────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">دو حالت نزدیک به هم</div>
+    <h1 class="slide__title mb-24" style="font-size:28px; text-align:center;"><span class="ltr">Anomaly Detection</span> در برابر <span class="ltr">Novelty Detection</span></h1>
+    <div class="vs-compare" style="flex:1; align-items:center;">
+      <div class="vs-card">
+        <div class="vs-card__title" dir="ltr">Anomaly / Outlier Detection</div>
+        <div class="vs-card__sub">داده‌ی آموزش ممکن است خودش نمونه‌ی غیرعادی داشته باشد</div>
+        <div class="vs-card__body">
+          هدف: پیدا کردن همان نمونه‌های غیرعادی در دل داده. کاربرد رایج: تمیز کردن دیتاست قبل از آموزش یک مدل دیگر.
+        </div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-card__title" dir="ltr">Novelty Detection</div>
+        <div class="vs-card__sub">داده‌ی آموزش «تمیز» فرض می‌شود</div>
+        <div class="vs-card__body">
+          هدف: تشخیص این‌که یک نمونه‌ی <strong>جدید</strong> شبیه هیچ‌کدام از نمونه‌های آموزش نیست.
+        </div>
+      </div>
+    </div>
+    <div class="callout--blue callout" style="font-size:14.5px; line-height:1.8;">
+      مثال کتاب: هزاران عکس سگ داریم و ۱٪ آن‌ها <span class="ltr">Chihuahua</span> است. یک <span class="ltr">Novelty Detector</span> نباید عکس تازه‌ی <span class="ltr">Chihuahua</span> را «جدید» حساب کند، چون قبلاً دیده؛ اما یک <span class="ltr">Anomaly Detector</span> ممکن است آن را غیرعادی بداند، چون کمیاب است.
+      <span class="slide__source" dir="ltr">Géron (2025), Ch. 8</span>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 05 ایده‌ی مشترک ───────────────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:30px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">ایده‌ی مشترک همه‌ی روش‌ها</div>
+      <div class="big-statement" style="font-size:24px; max-width:820px;">
+        «عادی» را یاد بگیر؛ هر چیزی که در آن جا نمی‌شود، مشکوک است.
+      </div>
+      <div class="idea-steps">
+        <div class="idea-step">
+          <div class="idea-step__num">۱</div>
+          <div class="idea-step__text">یک مدل از ساختار «عادی» داده یاد بگیر</div>
+        </div>
+        <div class="idea-arrow">←</div>
+        <div class="idea-step">
+          <div class="idea-step__num">۲</div>
+          <div class="idea-step__text">به هر نمونه یک <span class="ltr">Anomaly Score</span> بده: چقدر در این ساختار جا نمی‌شود؟</div>
+        </div>
+        <div class="idea-arrow">←</div>
+        <div class="idea-step">
+          <div class="idea-step__num">۳</div>
+          <div class="idea-step__text">نمونه‌هایی که امتیازشان از یک <span class="ltr">Threshold</span> بیشتر است را علامت بزن</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 06 چهار ابزار آشنا ───────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">الگوریتم جدید لازم نیست</div>
+    <h1 class="slide__title mb-16" style="font-size:28px; text-align:center;">چهار ابزاری که همین حالا بلدید</h1>
+    <div class="tool-grid mb-16" style="flex:1; align-content:center;">
+      <div class="tool-card">
+        <div class="tool-card__head"><span class="tool-card__week">هفته ۷</span><span class="tool-card__name">K-Means</span></div>
+        <div class="tool-card__desc">«عادی» یعنی نزدیک به یکی از مرکزها. امتیاز: فاصله تا نزدیک‌ترین <span class="ltr">Centroid</span>.</div>
+        <code>score = kmeans.transform(X).min(axis=1)</code>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card__head"><span class="tool-card__week">هفته ۷</span><span class="tool-card__name">DBSCAN</span></div>
+        <div class="tool-card__desc">«عادی» یعنی داخل یک ناحیه‌ی متراکم. نقاط <span class="ltr">Noise</span> مستقیم همان نمونه‌های مشکوک‌اند.</div>
+        <code>is_anomaly = dbscan.labels_ == -1</code>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card__head"><span class="tool-card__week">هفته ۷ · آشنایی</span><span class="tool-card__name">Gaussian Mixture</span></div>
+        <div class="tool-card__desc">«عادی» یعنی جایی که چگالی احتمال بالاست. امتیاز: منفیِ چگالی هر نمونه.</div>
+        <code>score = -gm.score_samples(X)</code>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card__head"><span class="tool-card__week">همین هفته</span><span class="tool-card__name">PCA</span></div>
+        <div class="tool-card__desc">«عادی» یعنی نزدیک به جهت‌های اصلی داده. امتیاز: <span class="ltr">Reconstruction Error</span> هر نمونه.</div>
+        <code>score = ((X - pca.inverse_transform(pca.transform(X)))**2).mean(axis=1)</code>
+      </div>
+    </div>
+    <p class="slide__body" style="font-size:13.5px; text-align:center; color:var(--mid);">
+      فقط برای آشنایی: ابزارهای مخصوص این کار هم هستند، مثل <span class="ltr">IsolationForest</span> و <span class="ltr">LocalOutlierFactor</span> در <span class="ltr">sklearn</span>؛ ایده‌ی همه‌شان همین است.
+    </p>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 07 مقایسه روی یک داده ─────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">یک داده، چهار تعریف از «عادی»</div>
+    <h1 class="slide__title mb-12" style="font-size:26px; text-align:center;">هر ابزار، چیز متفاوتی را مشکوک می‌بیند</h1>
+    <div class="cols-2" style="flex:1; align-items:center; grid-template-columns: 1.35fr 0.65fr; gap:28px;">
+      <figure class="slide__figure">
+        <img src="images/anomaly_four_methods.png" alt="چهار نمودار از یک داده‌ی دوبعدی با دو گروه کشیده، که در هر کدام نمونه‌های مشکوک از نگاه K-Means، DBSCAN، Gaussian Mixture و PCA با ستاره مشخص شده‌اند" style="max-height:470px;">
+      </figure>
+      <ul class="app-points">
+        <li>داده: دو گروه کشیده در امتداد یک خط، به‌همراه چند نقطه‌ی غیرعادی.</li>
+        <li><span class="ltr">K-Means</span>، <span class="ltr">DBSCAN</span> و <span class="ltr">Gaussian Mixture</span> نقطه‌ی وسطِ بین دو گروه و نقطه‌ی خیلی دور بالا-راست را می‌گیرند.</li>
+        <li><span class="ltr">PCA</span> هر دو را از دست می‌دهد: هر دو روی همان جهت اصلی‌اند، پس خوب بازسازی می‌شوند.</li>
+        <li><strong>نتیجه:</strong> ابزار را بر اساس این انتخاب کنید که «غیرعادی» در مسئله‌ی شما یعنی چه.</li>
+      </ul>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 08 Threshold ─────────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">سخت‌ترین قسمت کار</div>
+    <h1 class="slide__title mb-12" style="font-size:26px; text-align:center;">کجا خط بکشیم؟ انتخاب <span class="ltr">Threshold</span></h1>
+    <div class="cols-2" style="flex:1; align-items:center; grid-template-columns: 1.2fr 0.8fr; gap:28px;">
+      <figure class="slide__figure">
+        <img src="images/anomaly_score_threshold.png" alt="هیستوگرام خطای بازسازی PCA برای نمونه‌های دیتاست Wine، با دو آستانه‌ی ۵ درصد و ۱ درصد" style="max-height:330px;">
+        <figcaption class="slide__caption" style="font-size:13.5px;">
+          امتیاز هر شراب در دیتاست <span class="ltr">Wine</span> = خطای بازسازی با ۸ <span class="ltr">Component</span>. شکاف طبیعی‌ای بین «عادی» و «غیرعادی» وجود ندارد.
+        </figcaption>
+      </figure>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <ul class="app-points">
+          <li><strong><span class="ltr">Threshold</span> پایین‌تر:</strong> نمونه‌ی بیشتری علامت می‌خورد؛ <span class="ltr">False Alarm</span> بیشتر.</li>
+          <li><strong><span class="ltr">Threshold</span> بالاتر:</strong> هشدار کمتر؛ اما نمونه‌های غیرعادیِ بیشتری از دست می‌روند.</li>
+          <li><strong>راه عملی:</strong> اگر درصد تقریبی نمونه‌های غیرعادی را می‌دانیم (مثلاً ۲٪ محصولات معیوب‌اند)، همان درصد را از بالای امتیازها جدا می‌کنیم.</li>
+        </ul>
+        <pre class="code-block code-block--sm">threshold = np.percentile(scores, 98)
+anomalies = X[scores > threshold]</pre>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 09 From the Field ────────────────────────────────────── -->
+  <div class="slide slide--cover" style="align-items:stretch; text-align:right;">
+    <div class="slide__eyebrow" dir="ltr" style="text-align:left;">From the Field</div>
+    <h1 class="slide__title mb-24" style="font-size:30px;">در صنعت، ارزیابی سخت‌تر از ساختن است</h1>
+    <div class="field-grid">
+      <div class="field-card">
+        <div class="field-card__title">برچسبی برای سنجیدن نیست</div>
+        <div class="field-card__desc">بدون برچسب نمی‌شود <span class="ltr">Accuracy</span> حساب کرد. سؤال واقعی این است: «از هشدارهایی که دادیم، چندتا واقعاً مشکل بود؟»</div>
+      </div>
+      <div class="field-card">
+        <div class="field-card__title">یک انسان در حلقه</div>
+        <div class="field-card__desc">معمولاً مدل فقط هشدار می‌دهد و یک کارشناس بررسی می‌کند. نظر کارشناس کم‌کم به برچسب تبدیل می‌شود و مدل بعدی را بهتر می‌کند.</div>
+      </div>
+      <div class="field-card">
+        <div class="field-card__title">«عادی» ثابت نمی‌ماند</div>
+        <div class="field-card__desc">رفتار مشتری‌ها، فصل‌ها و محصولات عوض می‌شوند؛ مدلی که سال پیش «عادی» را یاد گرفته، ممکن است امروز پر از هشدار اشتباه باشد.</div>
+      </div>
+      <div class="field-card">
+        <div class="field-card__title">هزینه‌ی دو نوع خطا برابر نیست</div>
+        <div class="field-card__desc">از دست دادن یک تقلب بزرگ با مزاحمت برای یک مشتری عادی هم‌وزن نیست؛ <span class="ltr">Threshold</span> یک تصمیم کسب‌وکاری است، نه فقط فنی.</div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 10 گذر به بقیه‌ی کاربردها ─────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">فراتر از Anomaly Detection</div>
+      <div class="big-statement" style="font-size:25px; max-width:820px;">
+        همین <span class="ltr">K-Means</span> و <span class="ltr">PCA</span> در چند کار دیگر هم به کار می‌آیند.
+      </div>
+      <div class="big-statement" style="font-size:18px; max-width:760px; color:var(--mid); font-weight:400;">
+        این‌ها را فقط برای آشنایی می‌بینیم؛ هدف این است که بدانید کجا ممکن است سراغشان بروید.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 11 Image Segmentation ────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">کاربرد دوم</div>
+    <span class="app-tag">Image Segmentation / Color Quantization</span>
+    <h1 class="slide__title mb-16" style="font-size:26px;">خوشه‌بندی پیکسل‌ها</h1>
+    <figure class="slide__figure mb-16">
+      <img src="images/color_quantization.png" alt="یک تصویر گل و نسخه‌های خوشه‌بندی‌شده‌ی آن با K-Means، با ۸، ۴ و ۲ رنگ" style="max-height:230px;">
+    </figure>
+    <ul class="app-points">
+      <li><strong>ایده:</strong> هر پیکسل یک نمونه با ۳ ویژگی است (<span class="ltr">R, G, B</span>). <span class="ltr">K-Means</span> رنگ‌های شبیه را گروه می‌کند و هر پیکسل رنگِ مرکز خوشه‌اش را می‌گیرد.</li>
+      <li><strong>نتیجه:</strong> ده‌ها هزار رنگ به <span class="ltr">k</span> رنگ می‌رسد؛ هم برای فشرده‌سازی تصویر، هم برای جدا کردن نواحی (مثل گل از پس‌زمینه).</li>
+      <li><strong>محدودیت:</strong> فقط رنگ را می‌بیند، نه شکل را. برای جداسازی دقیق اشیا (مثلاً در خودروهای خودران) روش‌های پیشرفته‌تر و شبکه‌های عصبی لازم است.</li>
+    </ul>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 12 Semi-Supervised Learning ──────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">کاربرد سوم</div>
+    <span class="app-tag">Semi-Supervised Learning</span>
+    <h1 class="slide__title mb-12" style="font-size:26px;">وقتی فقط می‌توانیم تعداد کمی برچسب بزنیم</h1>
+    <div class="cols-2" style="flex:1; align-items:center; grid-template-columns: 0.85fr 1.15fr; gap:28px;">
+      <ul class="app-points">
+        <li><strong>مسئله:</strong> داده‌ی بی‌برچسب زیاد داریم، اما برچسب‌زدن دستی گران است؛ فرض کنید فقط ۵۰ برچسب می‌توانیم بزنیم.</li>
+        <li><strong>ایده:</strong> داده را با <span class="ltr">K-Means</span> به ۵۰ خوشه تقسیم کن و به‌جای ۵۰ نمونه‌ی تصادفی، نزدیک‌ترین نمونه به هر <span class="ltr">Centroid</span> را برچسب بزن.</li>
+        <li><strong>یک قدم بیشتر:</strong> برچسب هر نماینده را به کل خوشه‌اش بده (<span class="ltr">Label Propagation</span>). روی <span class="ltr">Digits</span>، ۹۵٪ این برچسب‌های منتقل‌شده درست بودند.</li>
+      </ul>
+      <figure class="slide__figure">
+        <img src="images/semi_supervised_accuracy.png" alt="مقایسه‌ی دقت Logistic Regression روی Digits با ۵۰ برچسب تصادفی، ۵۰ برچسب نماینده، برچسب‌های منتقل‌شده، و کل داده‌ی برچسب‌دار" style="max-height:330px;">
+        <figcaption class="slide__caption" style="font-size:13px;">
+          با همان ۵۰ برچسب، فقط با انتخاب هوشمندانه‌ی این‌که کدام نمونه‌ها برچسب بخورند.
+          <span class="slide__source" dir="ltr">Based on Géron (2025), Ch. 8 · recomputed on Digits</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 13 Feature Engineering ───────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">کاربرد چهارم</div>
+    <span class="app-tag">Unsupervised as Preprocessing</span>
+    <h1 class="slide__title mb-16" style="font-size:26px;">خروجی <span class="ltr">Unsupervised</span>، ورودی مدل <span class="ltr">Supervised</span></h1>
+    <ul class="app-points mb-20">
+      <li><span class="ltr">PCA</span> و <span class="ltr">K-Means</span> هر دو متد <span class="ltr">transform</span> دارند؛ پس می‌توانند مثل <span class="ltr">StandardScaler</span> یک مرحله از <span class="ltr">Pipeline</span> باشند (هفته ۶).</li>
+      <li><span class="ltr">PCA</span>: تعداد ویژگی‌ها را قبل از مدل کم می‌کند.</li>
+      <li><span class="ltr">K-Means</span>: فاصله‌ی هر نمونه تا هر <span class="ltr">Centroid</span> به یک ویژگی جدید تبدیل می‌شود. مثلاً روی <span class="ltr">California Housing</span>، فاصله تا مراکز شلوغ جغرافیایی می‌تواند برای پیش‌بینی قیمت مفید باشد.</li>
+    </ul>
+    <pre class="code-block code-block--sm mb-16">model = Pipeline([
+    ("scale",  StandardScaler()),
+    ("kmeans", KMeans(n_clusters=10, random_state=42)),  # 10 distance features
+    ("reg",    LinearRegression()),
+])</pre>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      و مثل هر ابرپارامتر دیگری، <span class="ltr">n_clusters</span> یا <span class="ltr">n_components</span> را می‌شود با <span class="ltr">GridSearchCV</span> تنظیم کرد.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 14 کاربردهای دیگر ─────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">فقط برای آشنایی</div>
+    <h1 class="slide__title mb-20" style="font-size:28px; text-align:center;">چند جای دیگر که این ابزارها را می‌بینید</h1>
+    <div class="more-grid" style="flex:1; align-content:center;">
+      <div class="more-card">
+        <div class="more-card__title">بخش‌بندی مشتری‌ها</div>
+        <div class="more-card__tech">Customer Segmentation · Clustering</div>
+        <div class="more-card__desc">مشتری‌ها بر اساس رفتار خریدشان گروه می‌شوند تا هر گروه پیشنهاد یا کمپین مناسب خودش را بگیرد.</div>
+      </div>
+      <div class="more-card">
+        <div class="more-card__title">پیشنهاد و جست‌وجوی مشابه</div>
+        <div class="more-card__tech">Recommendation &amp; Search · Clustering</div>
+        <div class="more-card__desc">محصول، عکس یا سندی که در همان خوشه‌ی قبلی‌هاست را پیشنهاد بده؛ مثلاً «عکس‌های شبیه این عکس».</div>
+      </div>
+      <div class="more-card">
+        <div class="more-card__title">اولین نگاه به داده</div>
+        <div class="more-card__tech">Data Analysis · Clustering + PCA</div>
+        <div class="more-card__desc">قبل از هر مدلی، خوشه‌ها و نمودار دوبعدی <span class="ltr">PCA</span> نشان می‌دهند داده چه ساختاری دارد؛ همان کاری که روی <span class="ltr">Wine</span> کردیم.</div>
+      </div>
+      <div class="more-card">
+        <div class="more-card__title">فشرده‌سازی و سرعت</div>
+        <div class="more-card__tech">Compression · PCA</div>
+        <div class="more-card__desc">داده‌ی کم‌حجم‌تر، حافظه‌ی کمتر و آموزش سریع‌تر؛ مثل ۲۰ بُعد به‌جای ۶۴ پیکسل در <span class="ltr">Digits</span>.</div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 15 جمع‌بندی کاربردها ──────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">جمع‌بندی این بخش</div>
+    <h1 class="slide__title mb-20" style="font-size:28px; text-align:center;">هر کاربرد، کدام ابزار؟</h1>
+    <table class="landscape-table mb-20">
+      <thead>
+        <tr><th>کاربرد</th><th>ابزار</th><th>نقش ابزار</th></tr>
+      </thead>
+      <tbody>
+        <tr><td dir="ltr">Anomaly Detection</td><td dir="ltr">K-Means · DBSCAN · GMM · PCA</td><td>یاد گرفتن «عادی» و امتیازدهی به هر نمونه</td></tr>
+        <tr><td dir="ltr">Image Segmentation</td><td dir="ltr">K-Means</td><td>گروه‌بندی پیکسل‌ها بر اساس رنگ</td></tr>
+        <tr><td dir="ltr">Semi-Supervised Learning</td><td dir="ltr">K-Means</td><td>انتخاب نمونه‌های نماینده برای برچسب‌زدن</td></tr>
+        <tr><td dir="ltr">Feature Engineering</td><td dir="ltr">K-Means · PCA</td><td>ساختن ویژگی ورودی برای مدل <span class="ltr">Supervised</span></td></tr>
+        <tr><td dir="ltr">Segmentation · Search · Analysis</td><td dir="ltr">Clustering · PCA</td><td>گروه‌بندی، پیدا کردن موارد مشابه، شناخت داده</td></tr>
+      </tbody>
+    </table>
+    <p class="slide__body" style="font-size:15px; text-align:center;">
+      الگوریتم‌ها همان‌هایی‌اند که بلدید؛ چیزی که عوض می‌شود، <span class="em">سؤالی است که از آن‌ها می‌پرسیم</span>.
+    </p>
+    <div class="slide__footer">
+      <span>هفته هشتم · کاربردها</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+</div>
+
+<script src="../../assets/deck.js"></script>
+</body>
+</html>

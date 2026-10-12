@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>PCA | هفته هشتم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <style>
+    /* ── PC ranking chips ─────────────────────────────────────── */
+    .pc-rank { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .pc-rank-item {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 12px 22px; width: 100%; max-width: 620px;
+    }
+    .pc-rank-item .pc-tag {
+      font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+      color: var(--white); background: var(--accent);
+      border-radius: 6px; padding: 4px 12px; direction: ltr; flex-shrink: 0;
+    }
+    .pc-rank-item:nth-child(2) .pc-tag { background: var(--dark); }
+    .pc-rank-item:nth-child(3) .pc-tag { background: var(--mid); }
+    .pc-rank-item__text { font-size: 15px; color: var(--dark); }
+
+    /* ── math pipeline steps ──────────────────────────────────── */
+    .math-pipeline { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; flex-wrap: wrap; }
+    .math-step {
+      background: var(--dark); color: var(--white); font-size: 14px; font-weight: 600;
+      padding: 12px 16px; border-radius: 8px; text-align: center; min-width: 110px;
+    }
+    .math-arrow { font-size: 16px; color: var(--mid); }
+
+    .concept-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .concept-chip {
+      background: var(--light); color: var(--dark); font-size: 13px; font-weight: 600;
+      padding: 10px 8px; border-radius: 8px; text-align: center; direction: ltr;
+    }
+
+    /* ── shape flow (13 → 2) ──────────────────────────────────── */
+    .shape-flow { display: flex; align-items: center; justify-content: center; gap: 18px; direction: ltr; }
+    .shape-box {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--white);
+      background: var(--dark); border-radius: 8px; padding: 14px 22px;
+    }
+    .shape-box--result { background: var(--accent); }
+    .shape-arrow { font-size: 20px; color: var(--mid); }
+
+    /* ── visualization vs modeling ────────────────────────────── */
+    .goal-compare { display: flex; gap: 26px; }
+    .goal-card {
+      flex: 1; background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 18px 20px; text-align: center;
+    }
+    .goal-card__title { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .goal-card__body { font-size: 14px; color: var(--mid); line-height: 1.7; }
+    .goal-card__pct { font-size: 22px; font-weight: 700; color: var(--accent); margin-top: 10px; font-family: var(--font-mono); }
+
+    /* ── week 7 vs week 8 pipeline compare ────────────────────── */
+    .pipeline-compare { display: flex; justify-content: center; gap: 60px; }
+    .pipeline-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .pipeline-col-label { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .pipeline-step {
+      background: var(--dark); color: var(--white); font-size: 14px; font-weight: 600;
+      padding: 10px 20px; border-radius: 8px; text-align: center; min-width: 130px; direction: ltr;
+    }
+    .pipeline-step--new { background: var(--accent); }
+    .pipeline-down { font-size: 15px; color: var(--mid); }
+
+    .step-card {
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 10px 18px; display: flex; align-items: center; gap: 14px;
+    }
+    .step-card .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent); color: var(--white);
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-card__text { font-size: 14.5px; color: var(--dark); line-height: 1.5; }
+
+    /* ── reconstruction flow ──────────────────────────────────── */
+    .recon-flow { display: flex; align-items: center; justify-content: center; gap: 12px; direction: ltr; }
+    .recon-box {
+      font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--white);
+      background: var(--dark); border-radius: 8px; padding: 12px 16px; text-align: center; line-height: 1.5;
+    }
+    .recon-box small { display: block; font-size: 12px; font-weight: 500; opacity: .8; }
+    .recon-box--mid { background: var(--accent); }
+    .recon-box--back { background: var(--mid); }
+    .recon-arrow { font-family: var(--font-mono); font-size: 13px; color: var(--mid); text-align: center; line-height: 1.3; }
+    .recon-arrow b { display: block; font-size: 18px; }
+
+    pre.code-block--sm { font-size: 15px; padding: 16px 22px; }
+
+    .limit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .limit-card {
+      background: var(--white); border: 2px solid #E2E8F0; border-radius: var(--radius);
+      padding: 16px 16px; text-align: center;
+    }
+    .limit-card__icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--light); color: var(--accent);
+      font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .limit-card__title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .limit-card__desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ── 01 COVER ─────────────────────────────────────────────── -->
+  <div class="slide slide--cover active">
+    <div class="slide__eyebrow">هفته هشتم · بخش ۱</div>
+    <h1 class="slide__title">PCA</h1>
+    <h2 class="slide__subtitle" dir="ltr">Idea, practice, reconstruction, and its limits</h2>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <!-- ── 02 ایده اصلی ─────────────────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">ایده‌ی اصلی</div>
+      <div class="big-statement" style="font-size:25px; max-width:820px;">
+        <span class="ltr">PCA</span> دنبال جهت‌هایی می‌گردد که داده در آن جهت‌ها بیشترین <span class="ltr">Variance</span> را دارد.
+      </div>
+      <div class="big-statement" style="font-size:20px; max-width:780px; color:var(--mid); font-weight:400;">
+        یعنی جهتی که داده‌ها در آن بیشترین تغییر و پراکندگی را نشان می‌دهند.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 03 تصویر جهت‌های واریانس ─────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">مثال بصری</div>
+    <h1 class="slide__title mb-16" style="font-size:28px; text-align:center;">وقتی اطلاعات در یک جهت متمرکز است</h1>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/pca_variance_direction.png" alt="نمودار پراکندگی داده با دو جهت اصلی واریانس؛ PC1 در جهت بیشترین کشیدگی داده و PC2 عمود بر آن" style="max-height:400px;">
+      <figcaption class="slide__caption">
+        هرچند دو ویژگی داریم، بخش زیادی از اطلاعات در امتداد یک جهت (<span class="ltr">PC1</span>) قرار گرفته است.
+      </figcaption>
+    </figure>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 04 Principal Component چیست ──────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">مفهوم پایه</div>
+    <h1 class="slide__title mb-24" style="font-size:30px; text-align:center;"><span class="ltr">Principal Component</span> چیست؟</h1>
+    <div class="pc-rank" style="flex:1; justify-content:center;">
+      <div class="pc-rank-item">
+        <span class="pc-tag">PC1</span>
+        <span class="pc-rank-item__text">جهتی با بیشترین <span class="ltr">Variance</span> در داده.</span>
+      </div>
+      <div class="pc-rank-item">
+        <span class="pc-tag">PC2</span>
+        <span class="pc-rank-item__text">جهت بعدی با بیشترین <span class="ltr">Variance</span>، عمود (<span class="ltr">Orthogonal</span>) بر <span class="ltr">PC1</span>.</span>
+      </div>
+      <div class="pc-rank-item">
+        <span class="pc-tag">PC3, ...</span>
+        <span class="pc-rank-item__text">به همین ترتیب ادامه پیدا می‌کند.</span>
+      </div>
+    </div>
+    <div class="callout--blue callout" style="font-size:15px; text-align:center;">
+      نکته: <span class="em ltr">Principal Component</span>ها همان ویژگی‌های اولیه نیستند؛ هرکدام ترکیبی خطی از همه‌ی ویژگی‌های اولیه‌اند.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 05 پشت صحنه و کلیدواژه‌های جبر خطی ────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">فقط برای آشنایی، نه محاسبه</div>
+    <h1 class="slide__title mb-16" style="font-size:28px; text-align:center;">پشت صحنه‌ی <span class="ltr">PCA</span> چه اتفاقی می‌افتد؟</h1>
+    <div class="math-pipeline mb-20">
+      <div class="math-step">Data</div>
+      <div class="math-arrow">→</div>
+      <div class="math-step">Centering</div>
+      <div class="math-arrow">→</div>
+      <div class="math-step">Covariance</div>
+      <div class="math-arrow">→</div>
+      <div class="math-step">Eigenvectors<br>/ SVD</div>
+      <div class="math-arrow">→</div>
+      <div class="math-step" style="background:var(--accent);">Principal<br>Components</div>
+    </div>
+    <br>
+    <p class="slide__body mb-12" style="font-size:14px; text-align:center; color:var(--mid);">
+      اگر جبر خطی برایتان جذاب است، این‌ها کلیدواژه‌های خوبی برای مطالعه‌ی بیشتر هستند:
+      <!-- امروز چیزی از این‌ها محاسبه نمی‌کنیم: -->
+    </p>
+    <br>
+    <div class="concept-grid mb-16">
+      <div class="concept-chip">Mean Centering</div>
+      <div class="concept-chip">Variance</div>
+      <div class="concept-chip">Covariance</div>
+      <div class="concept-chip">Covariance Matrix</div>
+      <div class="concept-chip">Eigenvectors</div>
+      <div class="concept-chip">Eigenvalues</div>
+      <div class="concept-chip">Eigendecomposition</div>
+      <div class="concept-chip">Diagonalization</div>
+      <div class="concept-chip">SVD</div>
+      <div class="concept-chip">Orthogonal Basis</div>
+      <div class="concept-chip">Rank</div>
+      <div class="concept-chip">Projection</div>
+    </div>
+    <!-- <div class="callout--blue callout" style="font-size:14px; line-height:1.7;">
+      <strong>لازم نیست:</strong> محاسبه‌ی دستی این مفاهیم، اثبات یا <span class="ltr">Derivation</span> ریاضی.
+      <br>
+      <strong>باید بدانید:</strong> <span class="ltr">PCA</span> یک روش آماری و خطی برای پیدا کردن جهت‌های اصلی (<span class="ltr">Principal Directions</span>) داده است؛ این اسم‌ها فقط نباید بعداً برایتان غریبه باشند.
+    </div> -->
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 06 چرا Scaling مهم است ───────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">نکته‌ی حیاتی</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">چرا <span class="ltr">Scaling</span> مهم است؟</h1>
+    <p class="slide__body mb-16" style="font-size:17px;">
+      <span class="ltr">PCA</span> به <span class="ltr">Variance</span> حساس است. فرض کنید <span class="ltr">Age</span> بین ۲۰ تا ۶۰ باشد و <span class="ltr">Salary</span> بین ۲۰,۰۰۰ تا ۲۰۰,۰۰۰؛ مقیاس این دو ویژگی بسیار متفاوت است.
+    </p>
+    <div class="callout callout--red mb-16" style="font-size:15.5px; line-height:1.8;">
+      ویژگی با مقیاس بزرگ‌تر می‌تواند روی نتیجه‌ی <span class="ltr">PCA</span> اثر بیشتری بگذارد، حتی اگر واقعاً مهم‌تر نباشد.
+    </div>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_scaling_effect.png" alt="مقایسه‌ی واریانس ویژگی‌های دیتاست Wine قبل و بعد از StandardScaler" style="max-height:300px;">
+    </figure>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 07 قانون طلایی ───────────────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">قانون طلایی این هفته</div>
+      <div class="flow">
+        <div class="flow-item"><div class="flow-box">Scaling</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item"><div class="flow-box" style="background:var(--accent);">PCA</div></div>
+      </div>
+      <div class="big-statement" style="font-size:19px; max-width:760px; color:var(--mid); font-weight:400;">
+        نه اینکه <span class="ltr">PCA</span> را مستقیماً روی ویژگی‌هایی با مقیاس‌های کاملاً متفاوت اجرا کنیم.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 08 دیتاست Wine و کاهش ۱۳ به ۲ ────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">از ایده به عمل</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;"><span class="ltr">PCA</span> روی دیتاست <span class="ltr">Wine</span></h1>
+    <p class="slide__body mb-20" style="font-size:17px;">
+      قبلاً با این دیتاست کار کرده‌ایم: ۱۷۸ نمونه، ۱۳ ویژگی عددی، و ۳ نوع شراب. اولین اجرا: ۱۳ ویژگی را به ۲ <span class="ltr">Component</span> می‌رسانیم.
+    </p>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+      <div class="shape-flow">
+        <div class="shape-box">(178, 13)</div>
+        <div class="shape-arrow">→ PCA →</div>
+        <div class="shape-box shape-box--result">(178, 2)</div>
+      </div>
+    </div>
+    <div class="callout--blue callout" style="font-size:16px; line-height:1.8;">
+      نکته‌ی مهم: <span class="ltr">PCA</span> در مرحله‌ی <span class="ltr">fit</span> به برچسب کلاس نیازی ندارد،
+      چون یک روش <span class="em ltr">Unsupervised</span> است. برچسب واقعی را فقط بعداً، برای دیدن نتیجه، به کار می‌بریم.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 09 Visualization ─────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">نتیجه روی نمودار</div>
+    <h1 class="slide__title mb-16" style="font-size:28px; text-align:center;"><span class="ltr">PC1</span> و <span class="ltr">PC2</span>، رنگ‌آمیزی‌شده با کلاس واقعی</h1>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_pca_scatter.png" alt="نمودار پراکندگی PC1 در برابر PC2 برای دیتاست Wine، رنگ‌آمیزی‌شده بر اساس کلاس واقعی" style="max-height:400px;">
+    </figure>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      این رنگ‌ها فقط برای دیدن نتیجه اضافه شده‌اند؛ <span class="ltr">PCA</span> برای ساختن <span class="ltr">PC1</span> و <span class="ltr">PC2</span> از این برچسب‌ها استفاده نکرده است.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 10 Explained Variance ────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">مهم‌ترین معیار PCA</div>
+    <h1 class="slide__title mb-12" style="font-size:28px; text-align:center;">Explained Variance</h1>
+    <p class="slide__body mb-16" style="font-size:15px; text-align:center;">
+      هر <span class="ltr">Component</span> چه سهمی از <span class="ltr">Variance</span> کل داده را توضیح می‌دهد؟
+    </p>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_explained_variance_bar.png" alt="نمودار میله‌ای Explained Variance Ratio برای هر Component در دیتاست Wine" style="max-height:340px;">
+    </figure>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      <span class="ltr">PC1</span> و <span class="ltr">PC2</span> با هم، حدود ۵۵٪ از <span class="ltr">Variance</span> موجود در ۱۳ ویژگی اصلی را حفظ کرده‌اند.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 11 Cumulative Explained Variance ─────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">با چند Component، چند درصد؟</div>
+    <h1 class="slide__title mb-12" style="font-size:28px; text-align:center;">Cumulative Explained Variance</h1>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_cumulative_variance.png" alt="نمودار واریانس تجمعی توضیح‌داده‌شده بر حسب تعداد Component، با نشان‌دادن آستانه ۹۰ درصد" style="max-height:400px;">
+    </figure>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 12 انتخاب n_components ───────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">سوال مهم</div>
+    <h1 class="slide__title mb-24" style="font-size:28px; text-align:center;">چند <span class="ltr">Component</span> انتخاب کنیم؟</h1>
+    <div class="goal-compare" style="flex:1; align-items:center;">
+      <div class="goal-card">
+        <div class="goal-card__title" dir="ltr">Visualization</div>
+        <div class="goal-card__body">حتی حفظ بخشی از <span class="ltr">Variance</span> هم کافی است، چون هدف دیدن ساختار کلی داده است.</div>
+        <div class="goal-card__pct" dir="ltr">n_components=2</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-card__title" dir="ltr">Modeling</div>
+        <div class="goal-card__body">
+          معمولاً درصد بیشتری از <span class="ltr">Variance</span> (حدود ۸۰٪ تا ۹۵٪) را می‌خواهیم. به‌جای عدد ثابت، درصد هدف را می‌دهیم و
+          <span class="ltr">sklearn</span> خودش تعداد را پیدا می‌کند: برای <span class="ltr">Wine</span> می‌شود <span class="em">۸ Component</span> از ۱۳ ویژگی.
+        </div>
+        <div class="goal-card__pct" dir="ltr">n_components=0.90</div>
+      </div>
+    </div>
+    <div class="callout--blue callout" style="font-size:15.5px; text-align:center;">
+      تعداد درست <span class="ltr">Component</span> به هدف کار بستگی دارد؛ <span class="em">عدد جادویی ثابتی وجود ندارد</span>.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 13 اتصال به هفته ۷ ───────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">اتصال به هفته قبل</div>
+    <h1 class="slide__title mb-24" style="font-size:28px; text-align:center;">یک قدم قبل از <span class="ltr">K-Means</span></h1>
+    <div class="pipeline-compare" style="flex:1; align-items:center;">
+      <div class="pipeline-col">
+        <div class="pipeline-col-label">هفته ۷</div>
+        <div class="pipeline-step">Data</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step">Scaling</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step">K-Means</div>
+      </div>
+      <div class="pipeline-col">
+        <div class="pipeline-col-label">هفته ۸</div>
+        <div class="pipeline-step">Data</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step">Scaling</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step pipeline-step--new">PCA</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step">K-Means</div>
+        <div class="pipeline-down">↓</div>
+        <div class="pipeline-step">Visualization</div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 14 وانمود می‌کنیم y نداریم ────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">Wine Without Labels · قانون این تمرین</div>
+      <div class="big-statement" style="font-size:25px; max-width:760px;">
+        این بار وانمود می‌کنیم که برچسب کلاس واقعی (<span class="ltr">y</span>) را نداریم.
+      </div>
+      <div class="big-statement" style="font-size:19px; max-width:740px; color:var(--mid); font-weight:400;">
+        فقط در انتها، برای مقایسه، آن را آشکار می‌کنیم.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 15 مراحل پروژه ───────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">مراحل پروژه</div>
+    <h1 class="slide__title mb-16" style="font-size:26px; text-align:center;">از داده‌ی خام تا خوشه‌ها</h1>
+    <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;">
+      <div class="step-card"><span class="num">۱</span><span class="step-card__text">بارگذاری داده؛ فقط <span class="ltr">X</span> را نگه می‌داریم.</span></div>
+      <div class="step-card"><span class="num">۲</span><span class="step-card__text"><span class="ltr">Scaling</span> با <span class="ltr">StandardScaler</span>.</span></div>
+      <div class="step-card"><span class="num">۳</span><span class="step-card__text"><span class="ltr">PCA</span> با ۲ <span class="ltr">Component</span>.</span></div>
+      <div class="step-card"><span class="num">۴</span><span class="step-card__text"><span class="ltr">Visualize</span> کردن <span class="ltr">PC1</span> و <span class="ltr">PC2</span>.</span></div>
+      <div class="step-card"><span class="num">۵</span><span class="step-card__text">بررسی <span class="ltr">Explained Variance</span>.</span></div>
+      <div class="step-card"><span class="num">۶</span><span class="step-card__text"><span class="ltr">K-Means</span> با ۳ خوشه، روی داده‌ی کاهش‌یافته.</span></div>
+      <div class="step-card"><span class="num">۷</span><span class="step-card__text">ارزیابی با <span class="ltr">Elbow Method</span> و <span class="ltr">Silhouette Score</span>.</span></div>
+      <div class="step-card"><span class="num">۸</span><span class="step-card__text"><span class="ltr">Visualize</span> کردن خوشه‌ها.</span></div>
+      <div class="step-card"><span class="num">۹</span><span class="step-card__text">آشکار کردن <span class="ltr">y</span> واقعی و مقایسه با خوشه‌های پیدا‌شده.</span></div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 16 خوشه‌ها در برابر کلاس‌های واقعی ────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">لحظه‌ی آشکارسازی</div>
+    <h1 class="slide__title mb-16" style="font-size:26px; text-align:center;">خوشه‌های پیدا‌شده در برابر کلاس‌های واقعی</h1>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_clusters_vs_true.png" alt="مقایسه‌ی خوشه‌های K-Means روی داده‌ی کاهش‌یافته با PCA و کلاس‌های واقعی دیتاست Wine" style="max-height:340px;">
+    </figure>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      خوشه‌ها الزاماً نباید دقیقاً با کلاس‌های واقعی یکی باشند؛ خوشه‌بندی یک روش <span class="ltr">Unsupervised</span> است و اصلاً نمی‌دانسته کلاس واقعی چیست.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 17 با و بدون PCA ─────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">آیا PCA یک مرحله‌ی اجباری است؟</div>
+    <h1 class="slide__title mb-16" style="font-size:26px; text-align:center;">خوشه‌بندی با و بدون <span class="ltr">PCA</span></h1>
+    <div class="cols-2" style="flex:1; align-items:center; grid-template-columns: 0.8fr 1.2fr; gap:28px;">
+      <div class="pipeline-compare" style="gap:28px;">
+        <div class="pipeline-col">
+          <div class="pipeline-col-label">حالت اول</div>
+          <div class="pipeline-step">Scaled Data</div>
+          <div class="pipeline-down">↓</div>
+          <div class="pipeline-step">K-Means</div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-label">حالت دوم</div>
+          <div class="pipeline-step">Scaled Data</div>
+          <div class="pipeline-down">↓</div>
+          <div class="pipeline-step pipeline-step--new">PCA</div>
+          <div class="pipeline-down">↓</div>
+          <div class="pipeline-step">K-Means</div>
+        </div>
+      </div>
+      <figure class="slide__figure">
+        <img src="images/pca_with_without_comparison.png" alt="مقایسه‌ی Silhouette Score خوشه‌بندی K-Means با و بدون PCA روی دیتاست Wine" style="max-height:330px;">
+      </figure>
+    </div>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      روی <span class="ltr">Wine</span>، <span class="ltr">PCA</span> خوشه‌بندی را بهتر کرد (<span class="ltr">Silhouette</span> از ۰.۲۸ به ۰.۵۶)؛ اما این یک نتیجه‌ی همیشگی نیست. سؤال کلاسی: «آیا <span class="ltr">PCA</span> واقعاً خوشه‌بندی را بهتر کرد، یا فقط آن را ساده‌تر کرد؟»
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 18 Reconstruction: برگشت از Componentها ──────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">PCA چه چیزی را دور ریخت؟</div>
+    <h1 class="slide__title mb-16" style="font-size:28px; text-align:center;">برگشت به فضای اصلی: <span class="ltr">Reconstruction</span></h1>
+    <p class="slide__body mb-20" style="font-size:16px; text-align:center;">
+      <span class="ltr">PCA</span> راه برگشت هم دارد: <span class="ltr">inverse_transform</span> از روی <span class="ltr">Component</span>ها، داده را دوباره در ۱۳ بُعد اصلی می‌سازد؛ اما فقط تا جایی که اطلاعاتش حفظ شده باشد.
+    </p>
+    <div class="recon-flow mb-24">
+      <div class="recon-box">X<small>(178, 13)</small></div>
+      <div class="recon-arrow"><b>→</b>transform</div>
+      <div class="recon-box recon-box--mid">X_pca<small>(178, 8)</small></div>
+      <div class="recon-arrow"><b>→</b>inverse_transform</div>
+      <div class="recon-box recon-box--back">X_back<small>(178, 13)</small></div>
+    </div>
+    <pre class="code-block code-block--sm mb-16">X_pca  = pca.transform(X_scaled)
+X_back = pca.inverse_transform(X_pca)
+error  = ((X_scaled - X_back) ** 2).mean()   # reconstruction error</pre>
+    <div class="callout--blue callout" style="font-size:15px; text-align:center;">
+      <span class="em ltr">Reconstruction Error</span>: فاصله‌ی داده‌ی اصلی با نسخه‌ی بازسازی‌شده؛ یعنی اندازه‌ی چیزی که <span class="ltr">PCA</span> دور ریخته است.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 19 بازسازی تصویری روی Digits ──────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">اگر داده تصویر باشد، می‌شود «دید»</div>
+    <h1 class="slide__title mb-12" style="font-size:26px; text-align:center;">از دست رفتن اطلاعات، با چشم</h1>
+    <div class="cols-2" style="flex:1; align-items:center; grid-template-columns: 1.1fr 0.9fr; gap:32px;">
+      <figure class="slide__figure">
+        <img src="images/digits_reconstruction.png" alt="تصاویر ارقام دست‌نویس دیتاست Digits و بازسازی آن‌ها با ۲، ۵، ۱۰ و ۲۰ Component" style="max-height:470px;">
+      </figure>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <p class="slide__body" style="font-size:16px; line-height:1.9;">
+          دیتاست <span class="ltr">Digits</span> (هفته ۵): هر تصویر ۶۴ پیکسل است. با تعداد کمی <span class="ltr">Component</span> فقط «شکل کلی» رقم می‌ماند؛ با <span class="ltr">Component</span> بیشتر، جزئیات برمی‌گردد.
+        </p>
+        <div class="callout--blue callout" style="font-size:14.5px; line-height:1.8;">
+          با ۲۰ از ۶۴ بُعد (حدود ۸۹٪ <span class="ltr">Variance</span>)، ارقام هنوز کاملاً خوانا هستند. این همان ایده‌ی <span class="em ltr">PCA for Compression</span> است.
+        </div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 20 Reconstruction Error روی Wine ─────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">اندازه‌گیری Information Loss</div>
+    <h1 class="slide__title mb-12" style="font-size:26px; text-align:center;">هر <span class="ltr">Component</span> کمتر، چقدر خطای بیشتر؟</h1>
+    <figure class="slide__figure" style="flex:1; justify-content:center;">
+      <img src="images/wine_reconstruction_error.png" alt="نمودار خطای بازسازی دیتاست Wine بر حسب تعداد Componentهای نگه‌داشته‌شده، با علامت‌گذاری ۲ و ۸ Component" style="max-height:350px;">
+    </figure>
+    <div class="callout--blue callout" style="font-size:14.5px; text-align:center;">
+      روی داده‌ی <span class="ltr">Scale</span>‌شده، این خطا دقیقاً همان سهم <span class="ltr">Variance</span>ای است که کنار گذاشتیم: ۲ <span class="ltr">Component</span> ← حدود ۵۵٪ حفظ، خطای ۰.۴۵؛ ۸ <span class="ltr">Component</span> ← حدود ۹۲٪ حفظ، خطای ۰.۰۸.
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 21 آیا PCA همیشه خوب است؟ ─────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">سوال مهم</div>
+      <div class="big-statement" style="font-size:28px; max-width:780px;">
+        آیا <span class="ltr">PCA</span> همیشه خوب است؟
+      </div>
+      <div class="big-statement" style="font-size:24px; max-width:780px; color:var(--accent);">
+        نه.
+      </div>
+      <div class="callout--blue callout" style="font-size:15.5px; max-width:760px;">
+        نباید <span class="ltr">PCA</span> را یک تکنیک پیش‌پردازش جادویی و همیشه‌مفید ببینیم.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 22 محدودیت‌های PCA ───────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">چیزهایی که ممکن است اتفاق بیفتد</div>
+    <h1 class="slide__title mb-20" style="font-size:28px; text-align:center;">محدودیت‌های <span class="ltr">PCA</span></h1>
+    <div class="limit-grid" style="flex:1; align-content:center;">
+      <div class="limit-card">
+        <div class="limit-card__icon">۱</div>
+        <div class="limit-card__title"><span class="ltr">Information Loss</span></div>
+        <div class="limit-card__desc">کاهش ابعاد معمولاً بی‌هزینه نیست؛ حالا می‌توانیم آن را با <span class="ltr">Reconstruction Error</span> اندازه بگیریم.</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card__icon">۲</div>
+        <div class="limit-card__title"><span class="ltr">Interpretability</span></div>
+        <div class="limit-card__desc">هر <span class="ltr">Component</span> ترکیبی خطی از همه‌ی ویژگی‌هاست؛ نمی‌توان به‌سادگی گفت <span class="ltr">PC1</span> دقیقاً چیست.</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card__icon">۳</div>
+        <div class="limit-card__title"><span class="ltr">Linear Method</span></div>
+        <div class="limit-card__desc"><span class="ltr">PCA</span> اساساً خطی است؛ برای ساختارهای غیرخطی، روش‌های دیگری هم هستند.</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card__icon">۴</div>
+        <div class="limit-card__title">ممکن است ساختار مفیدی را حذف کند</div>
+        <div class="limit-card__desc">هر جهت با <span class="ltr">Variance</span> بالا لزوماً مفیدترین جهت برای مسئله‌ی ما نیست.</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card__icon">۵</div>
+        <div class="limit-card__title">ممکن است بهبودی ایجاد نکند</div>
+        <div class="limit-card__desc">برای بعضی دیتاست‌ها هیچ فایده‌ی خاصی ندارد.</div>
+      </div>
+      <div class="limit-card" style="display:flex; align-items:center; justify-content:center; background:var(--light); border-color:var(--light);">
+        <div class="limit-card__desc" style="font-size:16px; color:var(--dark); font-weight:700;" dir="ltr">
+          Less Dimensions ≠ Always Better Model
+        </div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 23 پل به بخش بعد ─────────────────────────────────────── -->
+  <div class="slide slide--highlight">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; text-align:center;">
+      <div class="slide__eyebrow" style="color:var(--accent);">یک نگاه دیگر به Reconstruction Error</div>
+      <div class="big-statement" style="font-size:24px; max-width:840px;">
+        <span class="ltr">PCA</span> جهت‌های اصلیِ «بیشتر نمونه‌ها» را یاد می‌گیرد؛ پس نمونه‌ای که خوب بازسازی نمی‌شود، شبیه بقیه نیست.
+      </div>
+      <div class="big-statement" style="font-size:22px; max-width:800px; color:var(--accent);">
+        یعنی یک خطای بزرگ، خودش یک علامت است: شاید این نمونه غیرعادی باشد.
+      </div>
+      <div class="big-statement" style="font-size:17px; max-width:760px; color:var(--mid); font-weight:400;">
+        این ایده، ورودی بخش بعد است: <span class="ltr">Anomaly Detection</span>.
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته هشتم · PCA</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+</div>
+
+<script src="../../assets/deck.js"></script>
+</body>
+</html>
