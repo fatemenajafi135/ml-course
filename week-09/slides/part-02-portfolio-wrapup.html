@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>ارتباط و پورتفولیو | هفته نهم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <style>
+    .week-topics { display:flex; flex-direction:column; gap:10px; direction:rtl; align-items:flex-start; }
+    .week-topic-item { display:flex; align-items:center; gap:16px; font-size:20px; color:rgba(255,255,255,.8); direction:rtl; }
+    .week-topic-item .num { width:28px; height:28px; border-radius:50%; background:var(--accent); color:var(--white); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+    .key-quote { font-size:25px; font-weight:300; line-height:1.9; color:rgba(255,255,255,.9); text-align:center; max-width:880px; }
+    .key-quote strong { font-weight:700; color:var(--accent2); }
+
+    .roadmap-card { background:var(--white); border-radius:var(--radius); padding:10px 20px; border:2px solid #E2E8F0; direction:rtl; display:flex; align-items:center; gap:24px; }
+    .roadmap-card__right { text-align:right; flex-shrink:0; min-width:190px; }
+    .roadmap-card__num { font-size:11px; font-weight:700; color:var(--accent); letter-spacing:.08em; margin-bottom:3px; }
+    .roadmap-card__title { font-size:18px; font-weight:700; color:var(--dark); }
+    .roadmap-card__desc { flex:2; font-size:13.5px; color:var(--mid); line-height:1.6; direction:rtl; text-align:right; }
+    .roadmap-card__note { flex:1; font-size:12.5px; color:var(--accent); font-weight:600; text-align:right; }
+
+    .cmp { display:flex; gap:28px; margin-top:auto; margin-bottom:auto; }
+    .cmp-card { flex:1; background:var(--white); border:2px solid #E2E8F0; border-radius:var(--radius); padding:18px 22px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+    .cmp-card--bad  { border-color:#EF4444; background:#FEF2F2; }
+    .cmp-card--good { border-color:#22A06B; background:#F0FBF5; }
+    .cmp-card__title { font-size:18px; font-weight:700; color:var(--dark); text-align:center; }
+    .cmp-card__body  { font-size:14.5px; color:var(--mid); line-height:1.75; text-align:center; }
+    pre.code-block--sm { font-size:14.5px; padding:14px 18px; line-height:1.6; }
+
+    .flow-row { display:flex; align-items:center; justify-content:center; gap:12px; direction:ltr; flex-wrap:wrap; }
+    .fbox { background:var(--light); color:var(--dark); font-size:14px; font-weight:600; padding:8px 14px; border-radius:8px; direction:ltr; text-align:center; }
+    .fbox--dark   { background:var(--dark); color:var(--white); }
+    .fbox--accent { background:var(--accent); color:var(--white); }
+    .fbox--red    { background:#EF4444; color:var(--white); }
+    .farrow { font-size:18px; color:var(--mid); }
+
+    .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--accent); color:var(--white); white-space:nowrap; }
+    .tag--gray  { background:#E2E8F0; color:var(--mid); }
+    .tag--amber { background:var(--accent2); color:var(--dark); }
+
+    .ladder { display:flex; flex-direction:column; gap:10px; max-width:920px; margin:auto; width:100%; }
+    .ladder-row { display:flex; align-items:center; gap:18px; background:var(--white); border:2px solid #E2E8F0; border-radius:var(--radius); padding:12px 20px; direction:rtl; }
+    .ladder-row--on { border-color:var(--accent); }
+    .ladder-row__title { font-size:17px; font-weight:700; color:var(--dark); min-width:200px; }
+    .ladder-row__tool { flex:1; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:14px; color:var(--mid); }
+
+    .mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:auto; margin-bottom:auto; }
+    .mini-grid--2 { grid-template-columns:repeat(2,1fr); }
+    .mini-card { background:var(--white); border:2px solid #E2E8F0; border-radius:var(--radius); padding:14px 18px; font-size:14.5px; color:var(--mid); line-height:1.7; text-align:center; }
+    .mini-card__title { font-size:15.5px; font-weight:700; color:var(--dark); margin-bottom:6px; direction:ltr; }
+    .mini-card--accent { border-color:var(--accent); background:#fff3e8; }
+
+    .num-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; max-width:900px; margin:auto; width:100%; }
+    .num-item { display:flex; align-items:center; gap:14px; background:var(--white); border:2px solid #E2E8F0; border-radius:var(--radius); padding:9px 16px; font-size:15.5px; color:var(--dark); direction:rtl; }
+    .num-item--hot { border-color:var(--accent); background:#fff3e8; }
+    .num-item .n { width:26px; height:26px; border-radius:50%; background:var(--dark); color:var(--white); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .num-item--hot .n { background:var(--accent); }
+
+    ul.slide__list.chk { gap:9px; }
+    ul.slide__list.chk li { font-size:15px; line-height:1.65; }
+    .col-title { font-size:15px; font-weight:700; color:var(--accent); margin-bottom:10px; }
+    .size-table { border-collapse:collapse; margin:10px auto 6px; font-size:13.5px; direction:ltr; }
+    .size-table th, .size-table td { padding:3px 14px; border-bottom:1px solid #E2E8F0; text-align:center; color:var(--dark); }
+    .size-table th { color:var(--accent); font-weight:700; }
+    .hw-list { font-size:16px; color:var(--dark); line-height:2; }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ── 01 ── -->
+  <div class="slide slide--cover active">
+    <div class="slide__eyebrow">هفته نهم · بخش ۲</div>
+    <h1 class="slide__title">ارتباط و پورتفولیو</h1>
+    <h2 class="slide__subtitle" dir="ltr">README &amp; GitHub Portfolio</h2>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <!-- ── 02 ── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">قانون ۳۰ ثانیه</div>
+    <h1 class="slide__title mb-24" style="font-size:28px; text-align:center;"><span class="ltr">README</span> اولین چیزی است که دیگران می‌بینند</h1>
+    <div class="cmp">
+      <div class="cmp-card cmp-card--bad">
+        <div class="cmp-card__title">❌ README بد</div>
+        <pre class="code-block code-block--sm"># project
+my ml project</pre>
+      </div>
+      <div class="cmp-card cmp-card--good">
+        <div class="cmp-card__title">✅ README خوب</div>
+        <pre class="code-block code-block--sm"># California House Value Estimator
+Predicts median house value from 8 census
+features. Tuned Random Forest, test RMSE
+0.54 (baseline: x.xx).
+
+[Live demo](link) · ![screenshot](app.png)</pre>
+      </div>
+    </div>
+    <p dir="ltr" style="text-align:center; font-size:15px; color:var(--mid); font-style:italic; margin-top:20px;">In 30 seconds, a reader should know what the project does, how well it works, and how to run it.</p>
+    <div class="slide__footer">
+      <span>هفته نهم · بخش ۲</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 03 ── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">ساختار استاندارد</div>
+    <h1 class="slide__title mb-24" style="font-size:28px; text-align:center;">یک <span class="ltr">README</span> از چه بخش‌هایی ساخته می‌شود؟</h1>
+    <div class="num-grid">
+      <div class="num-item"><span class="n">۱</span><span>عنوان + یک جمله توضیح</span></div>
+      <div class="num-item"><span class="n">۲</span><span><span class="ltr">Demo</span>: لینک + <span class="ltr">Screenshot</span></span></div>
+      <div class="num-item"><span class="n">۳</span><span><span class="ltr">Problem</span></span></div>
+      <div class="num-item"><span class="n">۴</span><span><span class="ltr">Data</span>: منبع، اندازه، ویژگی‌ها، <span class="ltr">Target</span></span></div>
+      <div class="num-item"><span class="n">۵</span><span><span class="ltr">Approach</span>: <span class="ltr">Pipeline</span>، مدل‌ها، انتخاب با <span class="ltr">CV</span></span></div>
+      <div class="num-item num-item--hot"><span class="n">۶</span><span><span class="ltr">Results</span>: <span class="ltr">Baseline</span> در برابر مدل نهایی</span></div>
+      <div class="num-item num-item--hot"><span class="n">۷</span><span><span class="ltr">How to run</span>: قدم‌به‌قدم و قابل‌کپی</span></div>
+      <div class="num-item"><span class="n">۸</span><span><span class="ltr">Project structure</span></span></div>
+      <div class="num-item num-item--hot"><span class="n">۹</span><span><span class="ltr">Limitations &amp; next steps</span></span></div>
+      <div class="num-item"><span class="n">۱۰</span><span><span class="ltr">Author</span>: نام، <span class="ltr">LinkedIn</span>، ایمیل</span></div>
+    </div>
+    <div class="callout callout--blue" style="font-size:14px; text-align:center; margin-top:14px;">
+      بخش <span class="ltr">Limitations</span> را معمولاً جا می‌اندازند، ولی برای کارفرما یکی از جذاب‌ترین بخش‌هاست. قالب آماده: <span class="ltr">README_template.md</span>
+    </div>
+    <div class="slide__footer">
+      <span>هفته نهم · بخش ۲</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 04 ── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">ویترین</div>
+    <h1 class="slide__title mb-24" style="font-size:30px; text-align:center;">پورتفولیو در <span class="ltr">GitHub</span></h1>
+    <div class="cols-2" style="flex:1; align-items:start;">
+      <div>
+        <div class="col-title">دو مخزن</div>
+        <div class="mini-card mb-16" style="text-align:right;"><div class="mini-card__title">ml-course-labs</div>تمرین‌های هفتگی، پوشه به پوشه</div>
+        <div class="mini-card mini-card--accent mb-16" style="text-align:right;"><div class="mini-card__title">Capstone repo</div>پروژه‌ی پایانی، مستقل و <span class="ltr">Pin</span>‌شده در پروفایل. اپ و <span class="ltr">README</span> این هفته اینجا قرار می‌گیرند.</div>
+        <div class="col-title"><span class="ltr">Commit Message</span></div>
+        <pre class="code-block code-block--sm">✗  "update"   "fix"   "final version 2"
+✓  "Add Streamlit app for house value prediction"
+✓  "Pin scikit-learn version in requirements.txt"</pre>
+      </div>
+      <div>
+        <div class="col-title">پروفایل</div>
+        <ul class="slide__list chk mb-16">
+          <li>عکس، نام واقعی، یک خط <span class="ltr">Bio</span></li>
+          <li>(اختیاری) <span class="ltr">Profile README</span></li>
+          <li><span class="ltr">Pin</span> کردن مخزن <span class="ltr">Capstone</span></li>
+        </ul>
+        <div class="col-title">هر مخزن</div>
+        <ul class="slide__list chk">
+          <li><span class="ltr">About</span>: یک خط توضیح، لینک <span class="ltr">Demo</span>، چند <span class="ltr">Topic</span></li>
+          <li><span class="ltr">README</span> کامل و <span class="ltr">.gitignore</span> درست</li>
+          <li>بدون <span class="ltr">Untitled.ipynb</span> و فایل‌های اضافه</li>
+          <li><span class="ltr">Notebook</span>ها با خروجی اجراشده (<span class="ltr">Restart &amp; Run All</span>)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته نهم · بخش ۲</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 05 ── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">واقعیت‌هایی از کار</div>
+    <h1 class="slide__title mb-24" style="font-size:30px; text-align:center;"><span class="ltr">From the Field</span></h1>
+    <div class="mini-grid mini-grid--2">
+      <div class="mini-card" style="text-align:right;"><div class="mini-card__title" style="direction:rtl;">۱. «روی سیستم من کار می‌کرد»</div>رایج‌ترین دلیل شکست اولین <span class="ltr">Deploy</span>: نسخه‌ی کتابخانه‌ها روی سرور فرق دارد. <span class="ltr">requirements.txt</span> قفل‌شده و تست در محیط تمیز جلوی بیشتر این مشکلات را می‌گیرد.</div>
+      <div class="mini-card" style="text-align:right;"><div class="mini-card__title" style="direction:rtl;">۲. حجم فایل مدل</div><span class="ltr">GitHub</span> فایل بالای <span class="ltr">100 MB</span> را نمی‌پذیرد. ۱۰۰ درخت:
+        <table class="size-table"><tr><th>max_depth</th><th>compress</th><th>MB</th><th>R²</th></tr>
+          <tr><td>None</td><td>0</td><td>145</td><td>0.805</td></tr>
+          <tr><td>None</td><td>3</td><td>33</td><td>0.805</td></tr>
+          <tr><td>10</td><td>0</td><td>10</td><td>0.774</td></tr>
+          <tr><td>10</td><td>3</td><td>3.4</td><td>0.774</td></tr></table></div>
+      <div class="mini-card" style="text-align:right;"><div class="mini-card__title" style="direction:rtl;">۳. <span class="ltr">Training/Serving Skew</span></div>هر <span class="ltr">Preprocessing</span> بیرون از <span class="ltr">Pipeline</span> (مثل <span class="ltr">coast_region</span> هفته ۶) در اپلیکیشن هم باید دقیقاً تکرار شود، وگرنه مدل بی‌صدا ورودی متفاوتی می‌بیند. تا جای ممکن همه چیز را داخل <span class="ltr">Pipeline</span> بگذارید.</div>
+      <div class="mini-card" style="text-align:right;"><div class="mini-card__title" style="direction:rtl;">۴. مدل‌ها پیر می‌شوند</div>مدل روی داده‌ی دیروز آموزش دیده؛ اگر دنیا عوض شود، دقت کم می‌شود، حتی بدون تغییر در کد. اسم‌هایش را بشنوید: <span class="ltr">Data Drift</span>، <span class="ltr">Monitoring</span>، <span class="ltr">Retraining</span>.</div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته نهم · بخش ۲</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 06 ── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">تکلیف منزل</div>
+    <h1 class="slide__title mb-24" style="font-size:28px;">پروژه‌ی پایانی را قابل‌استفاده کنید</h1>
+    <div class="cols-2" style="flex:1; align-items:start;">
+      <div>
+        <div class="col-title">در مخزن <span class="ltr">Capstone</span></div>
+        <ol class="hw-list" style="padding-inline-start:22px;">
+          <li>ذخیره‌ی مدل نهایی به‌صورت <span class="ltr">Pipeline</span> کامل با <span class="ltr">joblib</span> (زیر <span class="ltr">100 MB</span>)</li>
+          <li><span class="ltr">requirements.txt</span> با نسخه‌های قفل‌شده، تست‌شده در یک محیط تمیز</li>
+          <li>یک اپلیکیشن (<span class="ltr">Streamlit</span> یا <span class="ltr">Gradio</span>) و آنلاین کردن آن؛ اگر در کلاس تدریس نشد، <span class="ltr">predict.py</span> کافی است</li>
+          <li><span class="ltr">README</span> کامل با <span class="ltr">Screenshot</span> و لینک <span class="ltr">Demo</span></li>
+          <li><span class="ltr">Pin</span> کردن مخزن در پروفایل <span class="ltr">GitHub</span></li>
+        </ol>
+      </div>
+      <div class="callout callout--blue" style="font-size:14.5px;">
+        سؤال‌هایی که در بخش <span class="ltr">Limitations</span> پاسخ می‌دهید:
+        <ul class="slide__list chk" style="margin-top:12px;">
+          <li>چرا کل <span class="ltr">Pipeline</span> را ذخیره کردید و نه فقط مدل را؟</li>
+          <li>با نسخه‌ی دیگری از <span class="ltr">scikit-learn</span> چه ممکن است اتفاق بیفتد؟</li>
+          <li>مدل شما برای چه ورودی‌هایی قابل‌اعتماد نیست؟</li>
+          <li>یک ماه دیگر، از کجا برای بهتر کردن شروع می‌کنید؟</li>
+        </ul>
+        <div style="margin-top:12px; font-size:13px; color:var(--mid);">این خروجی، پایه‌ی ارائه‌ی جلسه‌ی آخر است.</div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته نهم · بخش ۲</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 07 ── -->
+  <div class="slide slide--cover">
+    <div class="slide__eyebrow">اگر فقط یک چیز یادتان بماند</div>
+    <p class="key-quote">
+      مدل خوبی که هیچ‌کس نتواند آن را <strong>اجرا</strong> کند یا <strong>بفهمد</strong>،
+      ارزشی برابر با نداشتن مدل دارد.
+      <br><br>
+      با <strong>joblib</strong> مدل را از <span class="ltr">Notebook</span> بیرون می‌آوریم،
+      با <strong>requirements.txt</strong> قابل‌تکرارش می‌کنیم،
+      و با <strong>README</strong> و <span class="ltr">GitHub</span> به دیگران نشانش می‌دهیم.
+    </p>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+</div>
+
+<script src="../../assets/deck.js"></script>
+</body>
+</html>
