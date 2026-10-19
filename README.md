@@ -67,6 +67,14 @@ over and how.
 - Clustering evaluation metrics without ground truth (silhouette score, inertia)
 - Comparison of K-Means vs DBSCAN and why unsupervised evaluation is harder
 
+### [Week 8: Dimensionality Reduction, PCA, and Applications](week-08/)
+- **PCA**: directions of maximum variance, why scaling comes first, `explained_variance_ratio_`, choosing `n_components` by target variance
+- Reconstruction with `inverse_transform`: seeing what PCA throws away (Wine, Digits)
+- `Scaling -> PCA -> K-Means` on Wine, and clustering with vs. without PCA
+- **Applications**: anomaly detection (K-Means, DBSCAN, Gaussian Mixture, PCA reconstruction error), color quantization, semi-supervised learning with label propagation
+- Unsupervised methods as preprocessing in a `Pipeline`: PCA before a classifier, K-Means distances as features
+- Homework: PCA followed by K-Means on a high-dimensional dataset of your choice
+
 See each week's own `README.md` for the full breakdown.
 
 ## References
