@@ -1,0 +1,34 @@
+{
+  "model": "RandomForestRegressor(n_estimators=100, max_depth=10)",
+  "n_train": 16512,
+  "n_test": 4128,
+  "features": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "results": {
+    "Linear Regression (baseline)": {
+      "cv_rmse": 0.721,
+      "test_rmse": 0.746,
+      "test_r2": 0.576
+    },
+    "Random Forest": {
+      "cv_rmse": 0.54,
+      "test_rmse": 0.544,
+      "test_r2": 0.774
+    }
+  },
+  "error_analysis": {
+    "capped_share_pct": 4.5,
+    "rmse_not_capped": 0.496,
+    "rmse_capped": 1.172,
+    "mean_pred_capped": 4.2
+  },
+  "scikit_learn_version": "1.9.0"
+}
