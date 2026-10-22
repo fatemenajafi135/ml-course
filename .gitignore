@@ -1,3 +1,5 @@
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+*.joblib
+!week-09/house-value-demo/models/model.joblib

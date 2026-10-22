@@ -84,6 +84,14 @@ over and how.
 - Demo: `house-value-demo/`, a finished California Housing project to use as the template for a capstone repo
 - Homework: ship the capstone as a saved Pipeline, a pinned `requirements.txt`, an app, a full README, and a pinned repo
 
+### [Week 10: Capstone Presentations and Course Wrap-up](week-10/)
+- The last week: no new concepts and no notebooks, only the Capstone project
+- Capstone brief and a checked list of public datasets and problem ideas, with leakage warnings
+- 5 to 7 minute presentation with an **error analysis** slide: where the model fails, why, and what to try next
+- Written peer review (giving and receiving feedback) and a mock technical interview
+- Course wrap-up: the ten-step process behind every project, and where to go next
+- Homework: apply three improvements from the review to the Capstone repo and document them in its README
+
 See each week's own `README.md` for the full breakdown.
 
 ## References

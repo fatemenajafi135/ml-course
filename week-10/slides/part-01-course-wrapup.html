@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>جمع‌بندی دوره | هفته دهم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <style>
+    /* ── Ten-week journey: 5 x 2 grid ── */
+    .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; flex: 1; align-content: center; }
+    .jcard {
+      background: var(--light); border-radius: var(--radius); padding: 18px 16px 14px;
+      display: flex; flex-direction: column; gap: 8px; min-height: 190px;
+    }
+    .jcard__num { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+    .jcard__title { font-size: 20px; font-weight: 700; color: var(--dark); line-height: 1.45; }
+    .jcard__tags { font-size: 13.5px; color: var(--mid); line-height: 1.7; direction: ltr; text-align: right; unicode-bidi: plaintext; }
+    .jcard--final { background: var(--dark); }
+    .jcard--final .jcard__num { color: var(--accent2); }
+    .jcard--final .jcard__title { color: var(--white); }
+    .jcard--final .jcard__tags { color: rgba(255,255,255,.75); }
+
+    /* ── Workflow: numbered steps ── */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 44px 14px; flex: 1; align-content: center; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .step__dot {
+      width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--white);
+      font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .step--key .step__dot { background: var(--dark); }
+    .step__en { font-size: 19px; font-weight: 700; color: var(--dark); direction: ltr; }
+    .step__fa { font-size: 15.5px; color: var(--mid); line-height: 1.6; }
+
+    /* ── Three habits ── */
+    .habits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; align-content: center; }
+    .habit { background: var(--light); border-radius: var(--radius); padding: 34px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .habit__num { font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .habit__title { font-size: 24px; font-weight: 700; color: var(--dark); line-height: 1.5; }
+    .habit__body { font-size: 18px; color: var(--mid); line-height: 1.9; }
+
+    /* ── Which tool when: table ── */
+    table.tools { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+    table.tools th {
+      font-size: 13.5px; font-weight: 500; color: var(--mid); text-align: right; padding: 0 14px 2px;
+    }
+    table.tools td {
+      background: var(--light); color: var(--dark); font-size: 16.5px; padding: 15px 16px; line-height: 1.6;
+    }
+    table.tools td:first-child { border-radius: 0 var(--radius) var(--radius) 0; font-weight: 700; width: 24%; }
+    table.tools td:last-child { border-radius: var(--radius) 0 0 var(--radius); }
+    table.tools td .en { direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: 15.5px; }
+
+    /* ── What's next ── */
+    .next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; align-content: center; }
+    .next__col { border-top: 4px solid var(--accent); padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .next__col h3 { font-size: 25px; font-weight: 700; color: var(--dark); }
+    .next__col p { font-size: 18px; color: var(--mid); line-height: 1.9; }
+    .next__col .pill {
+      align-self: flex-start; background: var(--light); color: var(--dark); font-size: 14px; font-weight: 600;
+      padding: 6px 16px; border-radius: 999px; direction: ltr;
+    }
+
+    /* six-card variant: 3 x 2 */
+    .next--six { grid-template-columns: repeat(3, 1fr); gap: 26px 22px; }
+    .next--six .next__col { padding-top: 16px; gap: 10px; }
+    .next--six .next__col h3 { font-size: 22px; }
+    .next--six .next__col p { font-size: 16px; line-height: 1.8; }
+
+    /* ── Key quote (same look as week 8) ── */
+    .key-quote {
+      font-size: 27px; font-weight: 300; line-height: 1.9; color: rgba(255,255,255,.9);
+      text-align: center; max-width: 900px;
+    }
+    .key-quote strong { font-weight: 700; color: var(--accent2); }
+    .key-quote-en { margin-top: 28px; font-size: 18px; color: #94A3B8; direction: ltr; font-style: italic; max-width: 1040px; line-height: 1.7; }
+
+    .final-list { display: flex; flex-direction: column; gap: 20px; }
+    .final-list li { font-size: 23px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ── 01 COVER ─────────────────────────────────────────────── -->
+  <div class="slide slide--cover active">
+    <div class="slide__eyebrow">هفته دهم · بخش ۱</div>
+    <h1 class="slide__title">جمع‌بندی دوره</h1>
+    <h2 class="slide__subtitle" dir="ltr">Course wrap-up: from raw data to a model you can defend</h2>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <!-- ── 02 ده هفته ───────────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">مسیری که آمدیم</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">ده هفته، یک مسیر</h1>
+    <div class="journey">
+      <div class="jcard">
+        <div class="jcard__num">هفته ۱</div>
+        <div class="jcard__title">مقدمه‌ای بر ML</div>
+        <div class="jcard__tags">ML lifecycle · data types · Git</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۲</div>
+        <div class="jcard__title">کار با داده</div>
+        <div class="jcard__tags">NumPy · pandas · matplotlib · EDA</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۳</div>
+        <div class="jcard__title">رگرسیون</div>
+        <div class="jcard__tags">Linear · Polynomial · MAE / RMSE / R²</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۴</div>
+        <div class="jcard__title">طبقه‌بندی</div>
+        <div class="jcard__tags">Logistic · KNN · Trees · Precision / Recall</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۵</div>
+        <div class="jcard__title">ترکیب مدل‌ها</div>
+        <div class="jcard__tags">Random Forest · Ensembles · SVM · Naive Bayes</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۶</div>
+        <div class="jcard__title">Pipeline و ارزیابی</div>
+        <div class="jcard__tags">Imputing · Encoding · Pipeline · CV · Tuning</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۷</div>
+        <div class="jcard__title">خوشه‌بندی</div>
+        <div class="jcard__tags">K-Means · DBSCAN · Silhouette</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۸</div>
+        <div class="jcard__title">کاهش ابعاد</div>
+        <div class="jcard__tags">PCA · explained variance · Applications</div>
+      </div>
+      <div class="jcard">
+        <div class="jcard__num">هفته ۹</div>
+        <div class="jcard__title">Deployment</div>
+        <div class="jcard__tags">joblib · requirements.txt · README</div>
+      </div>
+      <div class="jcard jcard--final">
+        <div class="jcard__num">هفته ۱۰</div>
+        <div class="jcard__title">Capstone</div>
+        <div class="jcard__tags">Present · Error analysis · Interview</div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 03 یک فرایند ─────────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">همه‌ی هفته‌ها، یک فرایند</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">هر پروژه‌ی <span class="ltr">ML</span> همین ده قدم را طی می‌کند</h1>
+    <div class="steps">
+      <div class="step">
+        <div class="step__dot">۱</div>
+        <div class="step__en">Problem &amp; Metric</div>
+        <div class="step__fa">مسئله و معیار موفقیت</div>
+      </div>
+      <div class="step step--key">
+        <div class="step__dot">۲</div>
+        <div class="step__en">Split Test Set</div>
+        <div class="step__fa">قبل از هر تحلیل</div>
+      </div>
+      <div class="step">
+        <div class="step__dot">۳</div>
+        <div class="step__en">EDA</div>
+        <div class="step__fa">فقط روی داده‌ی آموزش</div>
+      </div>
+      <div class="step">
+        <div class="step__dot">۴</div>
+        <div class="step__en">Baseline</div>
+        <div class="step__fa">ساده‌ترین مدل ممکن</div>
+      </div>
+      <div class="step step--key">
+        <div class="step__dot">۵</div>
+        <div class="step__en">Pipeline</div>
+        <div class="step__fa">بدون Data Leakage</div>
+      </div>
+      <div class="step">
+        <div class="step__dot">۶</div>
+        <div class="step__en">Model + CV</div>
+        <div class="step__fa">مقایسه با Cross-Validation</div>
+      </div>
+      <div class="step">
+        <div class="step__dot">۷</div>
+        <div class="step__en">Tuning</div>
+        <div class="step__fa">Grid / Random Search</div>
+      </div>
+      <div class="step step--key">
+        <div class="step__dot">۸</div>
+        <div class="step__en">Test Once</div>
+        <div class="step__fa">فقط یک بار، در انتها</div>
+      </div>
+      <div class="step step--key">
+        <div class="step__dot">۹</div>
+        <div class="step__en">Error Analysis</div>
+        <div class="step__fa">مدل کجا شکست می‌خورد؟</div>
+      </div>
+      <div class="step">
+        <div class="step__dot">۱۰</div>
+        <div class="step__en">Ship &amp; Explain</div>
+        <div class="step__fa">joblib · README · GitHub</div>
+      </div>
+    </div>
+    <p class="slide__body" style="font-size:17px; text-align:center; margin-bottom:28px;">
+      دایره‌های تیره، قدم‌هایی هستند که کیفیت و صداقت کل پروژه به آن‌ها بستگی دارد.
+    </p>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 04 سه عادت ───────────────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">اگر از ده هفته فقط سه چیز بماند</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">سه عادتی که یک متخصص را می‌سازد</h1>
+    <div class="habits">
+      <div class="habit">
+        <div class="habit__num">۱</div>
+        <div class="habit__title">دیتای <span class="ltr">Test</span> مقدس است</div>
+        <div class="habit__body">
+          قبل از هر فرضیه جدا می‌شود و فقط یک بار دیده می‌شود. هر چیزی که از داده «یاد» می‌گیرد (Scaler، Imputer، Encoder) باید داخل Pipeline و فقط روی Train باشد.
+        </div>
+      </div>
+      <div class="habit">
+        <div class="habit__num">۲</div>
+        <div class="habit__title">همیشه یک <span class="ltr">Baseline</span> داشته باشید</div>
+        <div class="habit__body">
+          عدد بدون مقایسه معنایی ندارد. «Accuracy ۹۰٪» وقتی ساده‌ترین مدل هم ۸۹٪ می‌گیرد، خبر خوبی نیست. و عدد بیش‌ازحد خوب، اول یک هشدار برای Leakage است.
+        </div>
+      </div>
+      <div class="habit">
+        <div class="habit__num">۳</div>
+        <div class="habit__title">خطاهای مدل را نشان بدهید</div>
+        <div class="habit__body">
+          بدترین پیش‌بینی‌ها را یکی‌یکی ببینید و Limitations را صادقانه بنویسید. نشان دادن جایی که مدل شکست می‌خورد، نشانه‌ی تخصص است، نه ضعف.
+        </div>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 05 چه ابزاری برای چه مسئله‌ای ─────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">نقشه‌ی مرجع</div>
+    <h1 class="slide__title mb-8" style="font-size:30px;">چه ابزاری برای چه مسئله‌ای؟</h1>
+    <table class="tools">
+      <thead>
+        <tr><th>نوع مسئله</th><th>ابزارهایی که دیدیم</th><th>چطور ارزیابی کنیم</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>پیش‌بینی عدد<br><span class="en">Regression</span></td>
+          <td><span class="en">LinearRegression · Polynomial · Ridge / Lasso · Random Forest</span></td>
+          <td><span class="en">MAE · RMSE · R²</span> · Learning Curve</td>
+        </tr>
+        <tr>
+          <td>پیش‌بینی دسته<br><span class="en">Classification</span></td>
+          <td><span class="en">Logistic · KNN · Decision Tree · Random Forest · SVM · Naive Bayes</span></td>
+          <td><span class="en">Confusion Matrix · Precision / Recall · F1 · ROC-AUC</span></td>
+        </tr>
+        <tr>
+          <td>پیدا کردن گروه<br><span class="en">Clustering</span></td>
+          <td><span class="en">K-Means · DBSCAN</span></td>
+          <td><span class="en">Elbow · Silhouette</span> · معنای خوشه‌ها در دنیای واقعی</td>
+        </tr>
+        <tr>
+          <td>فشرده کردن ویژگی‌ها<br><span class="en">Dimensionality Reduction</span></td>
+          <td><span class="en">PCA</span></td>
+          <td><span class="en">explained_variance_ratio_</span> · چه اطلاعاتی از دست رفت؟</td>
+        </tr>
+        <tr>
+          <td>همه‌ی مسئله‌ها<br><span class="en">Always</span></td>
+          <td><span class="en">Pipeline · ColumnTransformer · Cross-Validation · GridSearchCV</span></td>
+          <td>Baseline · Test Set فقط یک بار</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 06 بعد از این دوره ───────────────────────────────────── -->
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">فقط برای آشنایی</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">بعد از این دوره، کجا برویم؟</h1>
+    <div class="next next--six">
+      <div class="next__col">
+        <span class="pill">Deep Learning</span>
+        <h3>یادگیری عمیق</h3>
+        <p>شبکه‌های عصبی، <span dir="ltr">PyTorch</span> و کار با تصویر، متن و صدا. فرایند این دوره (داده، <span dir="ltr">Baseline</span>، ارزیابی، تحلیل خطا) اینجا هم دقیقاً همان است؛ فقط مدل‌ها قدرتمندتر می‌شوند.</p>
+      </div>
+      <div class="next__col">
+        <span class="pill">AI Engineer</span>
+        <h3>ساخت محصول با مدل‌های زبانی</h3>
+        <p>استفاده از <span dir="ltr">LLM</span> از طریق API، <span dir="ltr">RAG</span>، <span dir="ltr">Agent</span> و <span dir="ltr">Evaluation</span>. مهارت‌های این دوره (ارزیابی صادقانه، Baseline، تحلیل خطا) همان‌قدر که برای مدل‌های کلاسیک لازم بود، اینجا هم لازم است.</p>
+      </div>
+      <div class="next__col">
+        <span class="pill">MLOps</span>
+        <h3>نگه‌داری مدل در دنیای واقعی</h3>
+        <p>Docker، API، Monitoring، Data Drift و آموزش دوباره‌ی مدل. در هفته‌ی ۹ فقط اسمشان را شنیدید؛ این‌ها قدم بعدی برای تبدیل پروژه به محصول هستند.</p>
+      </div>
+      <div class="next__col">
+        <span class="pill">Data Engineering</span>
+        <h3>مهندسی داده</h3>
+        <p><span dir="ltr">SQL</span>، <span dir="ltr">Data Pipeline</span> و انبار داده. در دنیای واقعی بیشتر زمان پروژه صرف رساندن داده‌ی تمیز و قابل‌اعتماد به مدل می‌شود، نه خود مدل.</p>
+      </div>
+      <div class="next__col">
+        <span class="pill">Responsible AI</span>
+        <h3>تفسیرپذیری و انصاف</h3>
+        <p>توضیح پیش‌بینی‌ها با <span dir="ltr">SHAP</span> و <span dir="ltr">Feature Importance</span>، سنجش <span dir="ltr">Bias</span> در داده و مدل. هر جا تصمیم به زندگی آدم‌ها مربوط است، این مهارت‌ها ضروری‌اند.</p>
+      </div>
+      <div class="next__col">
+        <span class="pill">Practice</span>
+        <h3>پروژه‌ی بعدی را بسازید</h3>
+        <p>با همان فرایند ده‌قدمی، روی داده‌ای که برایتان جالب است. هر مخزن تمیز با README خوب و Error Analysis صادقانه، به پورتفولیوی شما اضافه می‌شود.</p>
+      </div>
+    </div>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 07 پیام کلیدی ─────────────────────────────────────────── -->
+  <div class="slide slide--cover">
+    <div class="slide__eyebrow">اگر فقط یک چیز یادتان بماند</div>
+    <p class="key-quote">
+      لازم نیست <strong>مدل بی‌نقص</strong> داشته باشید.
+      <br>
+      لازم است <strong>فرایند درست</strong> را طی کنید، <strong>صادقانه ارزیابی</strong> کنید،
+      <br>
+      و بتوانید <strong>هر دو را توضیح بدهید</strong>.
+    </p>
+    <p class="key-quote-en">
+      You don't need a perfect model. You need a correct process, an honest evaluation, and the ability to explain both.
+    </p>
+    <div class="slide__footer">
+      <span>گیلان‌مهارت · یادگیری ماشین</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div>
+
+  <!-- ── 08 قدم‌های آخر ──────────────────────────────────────────
+  <div class="slide slide--content">
+    <div class="slide__eyebrow">تکلیف منزل</div>
+    <h1 class="slide__title mb-16" style="font-size:30px;">قدم‌های آخر روی مخزن <span class="ltr">Capstone</span></h1>
+    <ul class="slide__list final-list mb-24">
+      <li>از بازخوردهای امروز <strong>سه مورد</strong> را انتخاب کنید که واقعاً پروژه را بهتر می‌کنند، و آن‌ها را اعمال کنید.</li>
+      <li>در <span class="ltr">README</span> یک بخش کوتاه <span class="ltr">"What I changed after the review"</span> اضافه کنید.</li>
+      <li>چک‌لیست مخزن را دوباره مرور کنید: <span dir="ltr">requirements.txt</span> قفل‌شده، فایل <span dir="ltr">.gitignore</span> و <span class="ltr">Notebook</span> با خروجی اجراشده، و بدون فایل اضافه.</li>
+      <li>مطمئن شوید مخزن در پروفایل <span class="ltr">GitHub</span> شما <span class="ltr">Pin</span> شده است.</li>
+    </ul>
+    <div class="callout callout--blue" style="font-size:20px;">
+      ده هفته پیش با Git و GitHub تازه آشنا شدید. هر مخزن Pin‌شده، خودش یک دستاورد است.
+      <strong>موفق باشید!</strong>
+    </div>
+    <div class="slide__footer">
+      <span>هفته دهم · جمع‌بندی دوره</span>
+      <span class="slide-num"></span>
+    </div>
+    <div class="progress"></div>
+  </div> -->
+
+</div>
+
+<script src="../../assets/deck.js"></script>
+</body>
+</html>
