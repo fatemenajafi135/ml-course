@@ -75,6 +75,15 @@ over and how.
 - Unsupervised methods as preprocessing in a `Pipeline`: PCA before a classifier, K-Means distances as features
 - Homework: PCA followed by K-Means on a high-dimensional dataset of your choice
 
+### [Week 9: Model Deployment, Communication, and Portfolio](week-09/)
+- Saving and loading a trained model with `joblib`, and why the whole `Pipeline` is shipped rather than the bare model
+- `feature_names_in_` for valid inputs, model file size (`compress`, depth limits, GitHub's 100 MB limit)
+- Locking library versions in `requirements.txt` and testing in a clean virtual environment
+- Inference without a notebook (`predict.py`) and a Streamlit app
+- Writing a README that works in 30 seconds, and presenting the work on GitHub
+- Demo: `house-value-demo/`, a finished California Housing project to use as the template for a capstone repo
+- Homework: ship the capstone as a saved Pipeline, a pinned `requirements.txt`, an app, a full README, and a pinned repo
+
 See each week's own `README.md` for the full breakdown.
 
 ## References
